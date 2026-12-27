@@ -14,8 +14,8 @@
 # No job has a time limit: a slow runner makes a step slow, not wrong. Each step that runs a
 # command runs under .github/scripts/stall-watch.sh (stall-watch.ps1 on Windows), which stops it
 # only when, for 20 minutes, it has printed no line and shown no other sign of work, prints a hang
-# record when it does, and reports the step's duration as a notice. Both scripts are copies of
-# bilbospocketses/american-spelling's.
+# record when it does, and reports the step's duration as a notice. Both scripts run the same
+# program as bilbospocketses/american-spelling's; only their header comments differ.
 
 name: CI
 

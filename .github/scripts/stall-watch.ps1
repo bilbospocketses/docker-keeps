@@ -19,11 +19,13 @@
 # A process that starts and ends between two polls is not seen; its parent's work still is.
 # With none of the three for STALL_MIN minutes (default 20), the step has stalled: it prints a
 # hang record (what was running, how long, when the last line came, the last lines and the
-# process tree), kills the command's process tree and exits 124. Otherwise it exits with the command's own exit code. After the
-# command exits, a process it left holding its output open with nothing new for STALL_DRAIN_S
-# seconds (default 30) is named and killed. Either way it reports how long the step took and how
-# CPU and I/O its processes used, and what the runner received, as a notice. For this script's
-# own tests, STALL_S overrides STALL_MIN in seconds and STALL_POLL_S sets the poll interval.
+# process tree), kills the command's process tree and exits 124. Otherwise it exits with the
+# command's own exit code. After the command exits, a process it left holding its output open
+# with nothing new for STALL_DRAIN_S seconds (default 30) is named and killed. Either way it
+# reports how long the step took and how much CPU and I/O its processes used, and what the runner
+# received, as a notice. With no command it runs nothing and exits 2; when it finds no program
+# named COMMAND it exits 127. For this script's own tests, STALL_S overrides STALL_MIN in seconds
+# and STALL_POLL_S sets the poll interval (default 5 seconds).
 $ErrorActionPreference = 'Stop'
 
 $Name = if ($args.Count -gt 0) { "$($args[0])" } else { 'step' }

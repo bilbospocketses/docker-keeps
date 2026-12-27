@@ -29,8 +29,9 @@ As a program it checks one repository:
     python3 docker_keeps.py check --repo <dir> [--ref <ref>] [--name <name>] [--tooling-file <md>]...
 
 and prints one line per finding (format_finding), then a count line. Exit 0:
-no finding; 1: findings; 2: it cannot run (bad arguments, `--repo` is not a
-git repository, a tooling file cannot be read).
+no finding; 1: findings; 2: it cannot run (a bad argument, `git` cannot be
+started, `--repo` is not a git repository or not its top, or a tooling file
+cannot be read or holds no valid table).
 
 Standard library only.
 """
