@@ -44,7 +44,8 @@ keeps each one.
 - **`ignore`** (optional) is a list of path globs. A file whose path matches one is not
   scanned. See [Ignore globs](#ignore-globs) for exactly how they match.
 - A digest of 64 zeros (`sha256:000...0`) is allowed as a placeholder. It claims no image on
-  a machine; like any entry, it is `lapsed` until the code names that exact ref.
+  a machine; like any entry with a digest, it is `lapsed` until the code names that
+  repository and digest (the tag is ignored).
 
 ### The machine-tooling table
 
@@ -227,7 +228,7 @@ docker-keeps: app: 2 finding(s)
 |---|---|
 | 0 | no finding |
 | 1 | one or more findings |
-| 2 | it cannot run: a bad argument, `--repo` is not a git repository (or not its top), or a `--tooling-file` cannot be read or holds no valid table |
+| 2 | it cannot run: a bad argument, `git` cannot be started, `--repo` is not a git repository (or not its top), or a `--tooling-file` cannot be read or holds no valid table |
 
 ## Run it pinned by commit SHA
 

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A grouped GitHub Actions update with a major bump is no longer labeled `needs-manual-review`
+  and told that auto-merge was skipped: it merges automatically, as intended.
+- The README and the module docstring say that exit code 2 also means `git` cannot be started,
+  and the README that a placeholder digest entry matches by repository and digest, not by tag.
+- The headers of the CI scripts `stall-watch.sh` and `stall-watch.ps1` name their exit codes and
+  defaults, and that a stall under `stall-watch.sh` kills all running containers of the machine.
+
 ## [1.0.0] - 2026-11-20
 
 ### Added

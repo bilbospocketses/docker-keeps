@@ -1,7 +1,7 @@
 # Auto-merge Dependabot pull requests once the required checks pass (--auto waits).
 #
 # Patch and minor bumps, security updates of any size, and the grouped github-actions
-# bump merge automatically. A non-security MAJOR bump is held with the
+# bump merge automatically. Any other non-security MAJOR bump is held with the
 # needs-manual-review label.
 
 name: Dependabot auto-merge
@@ -48,7 +48,8 @@ jobs:
       - name: Hold a non-security major bump for manual review
         if: >-
           steps.metadata.outputs.update-type == 'version-update:semver-major' &&
-          steps.metadata.outputs.ghsa-id == ''
+          steps.metadata.outputs.ghsa-id == '' &&
+          steps.metadata.outputs.dependency-group != 'actions'
         run: |
           gh pr edit "$PR_URL" --add-label "needs-manual-review"
           gh pr comment "$PR_URL" --body "Non-security major bump - auto-merge skipped; review and merge manually."

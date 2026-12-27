@@ -14,13 +14,15 @@
 # neither for STALL_MIN minutes (default 20), the step has stalled.
 #
 # The command's stdout and stderr go to this step's output and to FILE (when given; a temporary
-# file otherwise). On a stall it prints a hang record (what was running, how long, when the last
-# line came, the last lines, the process tree and the containers), stops the command's process
-# group and its containers, and exits 124. Otherwise it exits with the command's own status.
-# Either way it reports how long the step took and how much the runner received, as a notice, so
-# slow trends show without failing anything. For this script's own tests, STALL_S overrides
-# STALL_MIN in seconds, STALL_POLL_S sets the poll interval, STALL_DRAIN_S the drain's quiet
-# window, and STALL_NET_DEV the file read in place of /proc/net/dev.
+# file otherwise). NAME is the step's name in the messages (default `step`). On a stall it prints
+# a hang record (what was running, how long, when the last line came, the last lines, the process
+# tree and the containers), stops the command's process group, kills ALL running containers of the
+# machine (every one `docker ps -q` lists, not only the command's), and exits 124. Otherwise it
+# exits with the command's own status. Either way it reports how long the step took and how much
+# the runner received, as a notice, so slow trends show without failing anything. With no command
+# it runs nothing and exits 2. For this script's own tests, STALL_S overrides STALL_MIN in
+# seconds, STALL_POLL_S sets the poll interval (default 5 seconds), STALL_DRAIN_S the drain's
+# quiet window (default 30 seconds), and STALL_NET_DEV the file read in place of /proc/net/dev.
 set -u
 
 log=""
